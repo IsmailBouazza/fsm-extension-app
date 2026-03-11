@@ -1,0 +1,28 @@
+{
+  "root": true,
+  "env": {
+    "browser": true,
+    "es6": true
+  },
+  "parserOptions": {
+    "ecmaVersion": 2020,
+    "sourceType": "script"
+  },
+  "globals": {
+    "sap": "readonly",
+    "jQuery": "readonly"
+  },
+  "rules": {
+    "no-unused-vars": ["warn", { "args": "none" }],
+    "no-undef": "error",
+    "no-console": "warn",
+    "no-debugger": "error",
+    "eqeqeq": ["error", "smart"],
+    "curly": ["error", "multi-line"],
+    "semi": ["error", "always"],
+    "no-trailing-spaces": "warn",
+    "comma-dangle": ["warn", "never"],
+    "no-throw-literal": "error",
+    "no-redeclare": "error"
+  }
+}

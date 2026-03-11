@@ -1,0 +1,157 @@
+<mvc:View controllerName="fsm.tours.controller.TourVersionDisplay"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form" height="100%">
+
+    <ObjectPageLayout id="versionDisplayPage" enableLazyLoading="true" showTitleInHeaderContent="true" upperCaseAnchorBar="false" busy="{version>/busy}">
+
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <expandedHeading>
+                    <m:Title text="{version>/ver/valid_from_fmt} – {version>/ver/valid_to_fmt}" wrapping="true"/>
+                </expandedHeading>
+                <snappedHeading>
+                    <m:FlexBox fitContainer="true" alignItems="Center">
+                        <m:Title text="{version>/ver/valid_from_fmt} – {version>/ver/valid_to_fmt}" wrapping="true"/>
+                    </m:FlexBox>
+                </snappedHeading>
+                <expandedContent>
+                    <m:Text text="{version>/ver/person_name}"/>
+                </expandedContent>
+                <snappedContent>
+                    <m:Text text="{version>/ver/person_name}"/>
+                </snappedContent>
+                <snappedTitleOnMobile>
+                    <m:Title text="{version>/ver/valid_from_fmt} – {version>/ver/valid_to_fmt}"/>
+                </snappedTitleOnMobile>
+                <breadcrumbs>
+                    <m:Breadcrumbs currentLocationText="{version>/ver/valid_from_fmt} – {version>/ver/valid_to_fmt}">
+                        <m:Link text="{i18n>bcTours}" press=".onBreadcrumbTours"/>
+                        <m:Link text="{version>/bc_tour_name}" press=".onBreadcrumbTour"/>
+                    </m:Breadcrumbs>
+                </breadcrumbs>
+                <actions>
+                    <m:Button text="{i18n>editVersion}" icon="sap-icon://edit" type="Emphasized" press=".onEdit" visible="{version>/ver/isFuture}"/>
+                    <m:Button text="{i18n>endVersion}" icon="sap-icon://stop" type="Emphasized" press=".onEndVersion" visible="{version>/ver/isActive}"/>
+                    <m:Button text="{i18n>deleteVersion}" type="Transparent" icon="sap-icon://delete" press=".onDelete" visible="{version>/ver/isFuture}"/>
+                </actions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <headerContent>
+            <m:FlexBox wrap="Wrap" fitContainer="true">
+                <layout:VerticalLayout class="sapUiSmallMarginBeginEnd">
+                    <m:Label text="{i18n>labelValidFrom}"/>
+                    <m:Text text="{version>/ver/valid_from_fmt}"/>
+                </layout:VerticalLayout>
+                <layout:VerticalLayout class="sapUiSmallMarginBeginEnd">
+                    <m:Label text="{i18n>headerTemplates}"/>
+                    <m:Text text="{version>/ver/activityCount}"/>
+                </layout:VerticalLayout>
+            </m:FlexBox>
+        </headerContent>
+
+        <sections>
+            <!-- ===== Assignment ===== -->
+            <ObjectPageSection titleUppercase="false" id="assignmentSection" title="{i18n>tabAssignment}">
+                <subSections>
+                    <ObjectPageSubSection id="assignmentSubSection" title="{i18n>subAssignment}" titleUppercase="false">
+                        <blocks>
+                            <form:SimpleForm editable="false" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsL="2" columnsM="1">
+
+                                <m:Label text="{i18n>labelAssignedPerson}"/>
+                                <m:Text text="{version>/ver/person_name}"/>
+
+                                <m:Label text="{i18n>labelSubstitutePerson}"/>
+                                <m:Text text="{version>/ver/substitute_name}"/>
+
+                                <m:Label text="{i18n>labelRemarks}"/>
+                                <m:Text text="{version>/ver/remarks}"/>
+
+                                <m:Label text="{i18n>labelRecurrenceInterval}"/>
+                                <m:Text text="{version>/ver/recurrence_text}"/>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                    <ObjectPageSubSection id="validitySubSection" title="{i18n>subValidity}" titleUppercase="false">
+                        <blocks>
+                            <form:SimpleForm editable="false" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsL="2" columnsM="1">
+
+                                <m:Label text="{i18n>labelValidFrom}"/>
+                                <m:Text text="{version>/ver/valid_from_fmt}"/>
+                                <m:Label text="{i18n>labelValidTo}"/>
+                                <m:Text text="{version>/ver/valid_to_fmt}"/>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <!-- ===== Stops ===== -->
+            <ObjectPageSection titleUppercase="false" id="activitiesSection" title="{i18n>tabActivities}">
+                <subSections>
+                    <ObjectPageSubSection id="activitiesSubSection" titleUppercase="false">
+                        <blocks>
+                            <m:VBox>
+                                <m:OverflowToolbar>
+                                    <m:Title text="{i18n>tabActivities}" level="H5"/>
+                                </m:OverflowToolbar>
+                                <m:Table id="activityTable" items="{version>/activities}" growing="true" growingThreshold="20" noDataText="{i18n>noActivities}" mode="SingleSelectMaster" itemPress=".onActivityItemPress">
+                                    <m:columns>
+                                        <m:Column>
+                                            <m:Text text="{i18n>labelActivityName}"/>
+                                        </m:Column>
+                                        <m:Column>
+                                            <m:Text text="{i18n>labelBusinessPartner}"/>
+                                        </m:Column>
+                                        <m:Column width="8rem">
+                                            <m:Text text="{i18n>labelWeekday}"/>
+                                        </m:Column>
+                                        <m:Column width="7rem">
+                                            <m:Text text="{i18n>labelStartTime}"/>
+                                        </m:Column>
+                                        <m:Column width="7rem">
+                                            <m:Text text="{i18n>labelEndTime}"/>
+                                        </m:Column>
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem type="Navigation">
+                                            <m:Text text="{version>name}"/>
+                                            <m:Text text="{version>bp_name}"/>
+                                            <m:Text text="{version>day_of_week_text}"/>
+                                            <m:Text text="{version>start_time_fmt}"/>
+                                            <m:Text text="{version>end_time_fmt}"/>
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+                            </m:VBox>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <!-- ===== Administration ===== -->
+            <ObjectPageSection titleUppercase="false" id="adminSection" title="{i18n>tabAdmin}">
+                <subSections>
+                    <ObjectPageSubSection id="adminSubSection" titleUppercase="false">
+                        <blocks>
+                            <form:SimpleForm editable="false" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsL="2" columnsM="1">
+                                <m:Label text="{i18n>labelCreatedAt}"/>
+                                <m:Text text="{version>/ver/created_at_fmt}"/>
+                                <m:Label text="{i18n>labelModifiedAt}"/>
+                                <m:Text text="{version>/ver/modified_at_fmt}"/>
+                                <m:Label text="{i18n>labelModifiedBy}"/>
+                                <m:Text text="{version>/ver/modified_by_name}"/>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

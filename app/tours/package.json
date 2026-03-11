@@ -1,0 +1,18 @@
+{
+  "name": "fsm-tours",
+  "version": "1.0.0",
+  "description": "FSM Tour Planning UI5 Application",
+  "private": true,
+  "scripts": {
+    "start": "ui5 serve --open index.html",
+    "build": "ui5 build --config ui5.yaml --clean-dest --dest dist",
+    "build:dist": "ui5 build --config ui5-dist.yaml --clean-dest --dest dist",
+    "deploy": "ui5 build --config ui5-deploy.yaml --clean-dest --dest deploy",
+    "lint": "eslint src/"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^4",
+    "@sap/ux-ui5-tooling": "^1",
+    "eslint": "^9"
+  }
+}

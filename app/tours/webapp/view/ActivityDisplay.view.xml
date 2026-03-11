@@ -1,0 +1,130 @@
+<mvc:View controllerName="fsm.tours.controller.ActivityDisplay"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form" height="100%">
+
+    <ObjectPageLayout id="activityDisplayPage" enableLazyLoading="true" showTitleInHeaderContent="true" upperCaseAnchorBar="false" busy="{activity>/busy}">
+
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <expandedHeading>
+                    <m:Title text="{activity>/act/name}" wrapping="true"/>
+                </expandedHeading>
+                <snappedHeading>
+                    <m:FlexBox fitContainer="true" alignItems="Center">
+                        <m:Title text="{activity>/act/name}" wrapping="true"/>
+                    </m:FlexBox>
+                </snappedHeading>
+                <expandedContent>
+                    <m:Text text="{activity>/act/bp_name}"/>
+                </expandedContent>
+                <snappedContent>
+                    <m:Text text="{activity>/act/bp_name}"/>
+                </snappedContent>
+                <snappedTitleOnMobile>
+                    <m:Title text="{activity>/act/name}"/>
+                </snappedTitleOnMobile>
+                <breadcrumbs>
+                    <m:Breadcrumbs currentLocationText="{activity>/act/name}">
+                        <m:Link text="{i18n>bcTours}" press=".onBreadcrumbTours"/>
+                        <m:Link text="{activity>/bc_tour_name}" press=".onBreadcrumbTour"/>
+                        <m:Link text="{activity>/bc_version_name}" press=".onBreadcrumbVersion"/>
+                    </m:Breadcrumbs>
+                </breadcrumbs>
+                <actions/>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <headerContent>
+            <m:FlexBox wrap="Wrap" fitContainer="true">
+                <layout:VerticalLayout class="sapUiSmallMarginBeginEnd">
+                    <m:Label text="{i18n>headerStartTime}"/>
+                    <m:Text text="{activity>/act/start_time_fmt}"/>
+                </layout:VerticalLayout>
+                <layout:VerticalLayout class="sapUiSmallMarginBeginEnd">
+                    <m:Label text="{i18n>headerEndTime}"/>
+                    <m:Text text="{activity>/act/end_time_fmt}"/>
+                </layout:VerticalLayout>
+            </m:FlexBox>
+        </headerContent>
+
+        <sections>
+            <!-- ===== Master Data ===== -->
+            <ObjectPageSection titleUppercase="false" id="generalSection" title="{i18n>tabActivityGeneral}">
+                <subSections>
+                    <ObjectPageSubSection id="generalSubSection" titleUppercase="false">
+                        <blocks>
+                            <form:SimpleForm editable="false" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsL="2" columnsM="1">
+
+                                <m:Label text="{i18n>labelActivityName}"/>
+                                <m:Text text="{activity>/act/name}"/>
+
+                                <m:Label text="{i18n>labelActivityCode}"/>
+                                <m:Text text="{activity>/act/activity_code}"/>
+
+                                <m:Label text="{i18n>labelDescription}"/>
+                                <m:Text text="{activity>/act/description}"/>
+
+                                <m:Label text="{i18n>labelTag}"/>
+                                <m:Text text="{activity>/act/tags_text}"/>
+
+                                <m:Label text="{i18n>labelBusinessPartner}"/>
+                                <m:Text text="{activity>/act/bp_name}"/>
+
+                                <m:Label text="{i18n>labelServiceProduct}"/>
+                                <m:Text text="{activity>/act/service_product_name}"/>
+
+                                <m:Label text="{i18n>labelEquipment}"/>
+                                <m:Text text="{activity>/act/equipments_text}"/>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <!-- ===== Scheduling ===== -->
+            <ObjectPageSection titleUppercase="false" id="scheduleSection" title="{i18n>tabActivityTime}">
+                <subSections>
+                    <ObjectPageSubSection id="scheduleSubSection" titleUppercase="false">
+                        <blocks>
+                            <form:SimpleForm editable="false" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsL="2" columnsM="1">
+
+                                <m:Label text="{i18n>labelWeekday}"/>
+                                <m:Text text="{activity>/act/day_of_week_text}"/>
+
+                                <m:Label text="{i18n>labelStartTime}"/>
+                                <m:Text text="{activity>/act/start_time_fmt}"/>
+
+                                <m:Label text="{i18n>labelEndTime}"/>
+                                <m:Text text="{activity>/act/end_time_fmt}"/>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <!-- ===== Administration ===== -->
+            <ObjectPageSection titleUppercase="false" id="adminSection" title="{i18n>tabAdmin}">
+                <subSections>
+                    <ObjectPageSubSection id="adminSubSection" titleUppercase="false">
+                        <blocks>
+                            <form:SimpleForm editable="false" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsL="2" columnsM="1">
+                                <m:Label text="{i18n>labelCreatedAt}"/>
+                                <m:Text text="{activity>/act/created_at_fmt}"/>
+                                <m:Label text="{i18n>labelModifiedAt}"/>
+                                <m:Text text="{activity>/act/modified_at_fmt}"/>
+                                <m:Label text="{i18n>labelModifiedBy}"/>
+                                <m:Text text="{activity>/act/modified_by_name}"/>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

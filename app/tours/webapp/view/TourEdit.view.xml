@@ -1,0 +1,125 @@
+<mvc:View controllerName="fsm.tours.controller.TourEdit"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:mdc="sap.ui.mdc"
+    xmlns:mdcvh="sap.ui.mdc.valuehelp"
+    xmlns:vhc="sap.ui.mdc.valuehelp.content" height="100%">
+
+    <ObjectPageLayout id="tourEditPage" enableLazyLoading="false" upperCaseAnchorBar="false" busy="{detail>/busy}">
+
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <expandedHeading>
+                    <m:Title text="{= ${detail>/createMode} ? ${i18n>newTour} : ${detail>/tour/name} }" wrapping="true"/>
+                </expandedHeading>
+                <snappedHeading>
+                    <m:FlexBox fitContainer="true" alignItems="Center">
+                        <m:Title text="{= ${detail>/createMode} ? ${i18n>newTour} : ${detail>/tour/name} }" wrapping="true"/>
+                    </m:FlexBox>
+                </snappedHeading>
+                <breadcrumbs>
+                    <m:Breadcrumbs currentLocationText="{= ${detail>/createMode} ? ${i18n>newTour} : ${detail>/tour/name} }">
+                        <m:Link text="{i18n>bcTours}" press=".onBreadcrumbTours"/>
+                    </m:Breadcrumbs>
+                </breadcrumbs>
+                <actions>
+                    <m:Button text="{i18n>saveTour}" icon="sap-icon://save" type="Emphasized" press=".onSave"/>
+                    <m:Button text="{i18n>cancelEdit}" type="Transparent" press=".onCancel"/>
+                </actions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <sections>
+            <!-- ===== Master Data ===== -->
+            <ObjectPageSection titleUppercase="false" id="generalSection" title="{i18n>tabGeneral}">
+                <subSections>
+                    <ObjectPageSubSection id="generalSubSection" titleUppercase="false">
+                        <blocks>
+                            <form:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsL="2" columnsM="1">
+
+                                <m:Label text="{i18n>labelName}" required="true"/>
+                                <m:Input value="{detail>/tour/name}"/>
+
+                                <m:Label text="{i18n>labelResponsiblePerson}"/>
+                                <mdc:Field id="responsiblePersonField" value="{detail>/tour/responsible_person_ID}" additionalValue="{detail>/tour/responsible_person_name}" display="Description" editMode="Editable" valueHelp="edit-person-vh" delegate="{name: 'sap/ui/mdc/field/FieldBaseDelegate'}" dataType="sap.ui.model.type.String" maxConditions="1" placeholder="{i18n>labelResponsiblePerson}"/>
+
+                                <m:Label text="{i18n>labelRegion}"/>
+                                <mdc:Field id="regionField" value="{detail>/tour/region_ID}" additionalValue="{detail>/tour/region_name}" display="Description" editMode="Editable" valueHelp="edit-region-vh" delegate="{name: 'sap/ui/mdc/field/FieldBaseDelegate'}" dataType="sap.ui.model.type.String" maxConditions="1" placeholder="{i18n>labelRegion}"/>
+
+                                <m:Label text="{i18n>labelSyncPeriod}"/>
+                                <m:Select selectedKey="{detail>/tour/sync_period_days}" items="{ path: '/SyncPeriodValues' }">
+                                    <core:Item key="{code}" text="{name}"/>
+                                </m:Select>
+
+                                <m:Label text="{i18n>labelRemarks}"/>
+                                <m:TextArea value="{detail>/tour/remarks}" rows="3"/>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+
+        <dependents>
+            <!-- Person ValueHelp (Typeahead) -->
+            <mdc:ValueHelp id="edit-person-vh" delegate="{name: 'fsm/tours/delegate/TourValueHelpDelegate', payload: {searchKeys: ['first_name', 'last_name']}}">
+                <mdc:typeahead>
+                    <mdcvh:Popover title="{i18n>labelResponsiblePerson}">
+                        <vhc:MTable keyPath="ID" descriptionPath="last_name">
+                            <m:Table items='{path: "/Persons", parameters: {"$filter": "IsActiveEntity eq true", "$orderby": "last_name"}}' width="30rem">
+                                <m:columns>
+                                    <m:Column>
+                                        <m:Text text="{i18n>labelFirstName}"/>
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="{i18n>labelLastName}"/>
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="{i18n>labelGroup}"/>
+                                    </m:Column>
+                                </m:columns>
+                                <m:items>
+                                    <m:ColumnListItem type="Active">
+                                        <m:Text text="{first_name}"/>
+                                        <m:Text text="{last_name}"/>
+                                        <m:Text text="{group}"/>
+                                    </m:ColumnListItem>
+                                </m:items>
+                            </m:Table>
+                        </vhc:MTable>
+                    </mdcvh:Popover>
+                </mdc:typeahead>
+            </mdc:ValueHelp>
+
+            <!-- Region ValueHelp (Typeahead) -->
+            <mdc:ValueHelp id="edit-region-vh" delegate="{name: 'fsm/tours/delegate/TourValueHelpDelegate', payload: {searchKeys: ['name', 'code']}}">
+                <mdc:typeahead>
+                    <mdcvh:Popover title="{i18n>labelRegion}">
+                        <vhc:MTable keyPath="ID" descriptionPath="name">
+                            <m:Table items='{path: "/Regions", parameters: {"$filter": "IsActiveEntity eq true", "$orderby": "name"}}' width="25rem">
+                                <m:columns>
+                                    <m:Column>
+                                        <m:Text text="{i18n>regionCode}"/>
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="{i18n>labelName}"/>
+                                    </m:Column>
+                                </m:columns>
+                                <m:items>
+                                    <m:ColumnListItem type="Active">
+                                        <m:Text text="{code}"/>
+                                        <m:Text text="{name}"/>
+                                    </m:ColumnListItem>
+                                </m:items>
+                            </m:Table>
+                        </vhc:MTable>
+                    </mdcvh:Popover>
+                </mdc:typeahead>
+            </mdc:ValueHelp>
+        </dependents>
+    </ObjectPageLayout>
+</mvc:View>

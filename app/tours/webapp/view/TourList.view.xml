@@ -1,0 +1,206 @@
+<mvc:View controllerName="fsm.tours.controller.TourList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:mdc="sap.ui.mdc"
+    xmlns:mdcTable="sap.ui.mdc.table"
+    xmlns:mdcvh="sap.ui.mdc.valuehelp"
+    xmlns:vhc="sap.ui.mdc.valuehelp.content"
+    xmlns:vm="sap.ui.fl.variants" core:require="{ fmt: 'fsm/tours/model/formatter' }">
+
+    <Page id="tourListPage" showHeader="false" showNavButton="false">
+        <f:DynamicPage id="dynamicPage" headerExpanded="true" toggleHeaderOnTitleClick="true">
+            <f:title>
+                <f:DynamicPageTitle>
+                    <f:heading>
+                        <vm:VariantManagement id="variants" for="filterbar,tourTable"/>
+                    </f:heading>
+                    <f:actions>
+                        <Button icon="sap-icon://add" text="{i18n>newTour}" type="Emphasized" press=".onCreateTour"/>
+                    </f:actions>
+                </f:DynamicPageTitle>
+            </f:title>
+            <f:header>
+                <f:DynamicPageHeader pinnable="true">
+                    <mdc:FilterBar id="filterbar" delegate="{name: 'fsm/tours/delegate/TourFilterBarDelegate'}" p13nMode="Item,Value">
+
+                        <mdc:basicSearchField>
+                            <mdc:FilterField delegate="{name: 'sap/ui/mdc/field/FieldBaseDelegate'}" dataType="sap.ui.model.type.String" placeholder="{i18n>searchTours}" conditions="{$filters>/conditions/$search}" propertyKey="$search" maxConditions="1"/>
+                        </mdc:basicSearchField>
+
+                        <mdc:filterItems>
+                            <mdc:FilterField label="{i18n>labelName}" propertyKey="name" dataType="sap.ui.model.type.String" conditions="{$filters>/conditions/name}" maxConditions="-1" delegate="{name: 'sap/ui/mdc/field/FieldBaseDelegate'}"/>
+                            <mdc:FilterField label="{i18n>labelResponsiblePerson}" propertyKey="responsible_person_ID" dataType="sap.ui.model.type.String" conditions="{$filters>/conditions/responsible_person_ID}" valueHelp="person-vh" display="Description" operators="EQ,NE" maxConditions="-1" delegate="{name: 'sap/ui/mdc/field/FieldBaseDelegate'}"/>
+                            <mdc:FilterField label="{i18n>labelRegion}" propertyKey="region_ID" dataType="sap.ui.model.type.String" conditions="{$filters>/conditions/region_ID}" valueHelp="region-vh" display="Description" operators="EQ,NE" maxConditions="-1" delegate="{name: 'sap/ui/mdc/field/FieldBaseDelegate'}"/>
+                            <mdc:FilterField label="{i18n>labelLastSyncStatus}" propertyKey="last_sync_status" dataType="sap.ui.model.type.String" conditions="{$filters>/conditions/last_sync_status}" valueHelp="syncstatus-vh" display="Description" operators="EQ,NE" maxConditions="-1" delegate="{name: 'sap/ui/mdc/field/FieldBaseDelegate'}"/>
+                            <mdc:FilterField label="{i18n>labelActiveInspector}" propertyKey="active_inspector_ID" dataType="sap.ui.model.type.String" conditions="{$filters>/conditions/active_inspector_ID}" valueHelp="person-vh" display="Description" operators="EQ,NE" maxConditions="-1" delegate="{name: 'sap/ui/mdc/field/FieldBaseDelegate'}"/>
+                        </mdc:filterItems>
+
+                        <mdc:dependents>
+                            <!-- Person ValueHelp -->
+                            <mdc:ValueHelp id="person-vh" delegate="{name: 'fsm/tours/delegate/TourValueHelpDelegate', payload: {searchKeys: ['first_name', 'last_name']}}">
+                                <mdc:typeahead>
+                                    <mdcvh:Popover title="{i18n>labelResponsiblePerson}">
+                                        <vhc:MTable keyPath="ID" descriptionPath="last_name">
+                                            <Table items='{path: "/Persons", parameters: {"$orderby": "last_name"}}' width="30rem">
+                                                <columns>
+                                                    <Column>
+                                                        <Text text="{i18n>labelFirstName}"/>
+                                                    </Column>
+                                                    <Column>
+                                                        <Text text="{i18n>labelLastName}"/>
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Active">
+                                                        <Text text="{first_name}"/>
+                                                        <Text text="{last_name}"/>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </vhc:MTable>
+                                    </mdcvh:Popover>
+                                </mdc:typeahead>
+                                <mdc:dialog>
+                                    <mdcvh:Dialog title="{i18n>labelResponsiblePerson}">
+                                        <vhc:MTable keyPath="ID" descriptionPath="last_name" filterFields="$search">
+                                            <Table items='{path: "/Persons", parameters: {"$orderby": "last_name"}}' growing="true" growingThreshold="20">
+                                                <columns>
+                                                    <Column>
+                                                        <Text text="{i18n>labelFirstName}"/>
+                                                    </Column>
+                                                    <Column>
+                                                        <Text text="{i18n>labelLastName}"/>
+                                                    </Column>
+                                                    <Column>
+                                                        <Text text="{i18n>labelGroup}"/>
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Active">
+                                                        <Text text="{first_name}"/>
+                                                        <Text text="{last_name}"/>
+                                                        <Text text="{group}"/>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </vhc:MTable>
+                                    </mdcvh:Dialog>
+                                </mdc:dialog>
+                            </mdc:ValueHelp>
+
+                            <!-- Region ValueHelp -->
+                            <mdc:ValueHelp id="region-vh" delegate="{name: 'fsm/tours/delegate/TourValueHelpDelegate', payload: {searchKeys: ['name']}}">
+                                <mdc:typeahead>
+                                    <mdcvh:Popover title="{i18n>labelRegion}">
+                                        <vhc:MTable keyPath="ID" descriptionPath="name">
+                                            <Table items='{path: "/Regions", parameters: {"$orderby": "name"}}' width="20rem">
+                                                <columns>
+                                                    <Column>
+                                                        <Text text="{i18n>labelRegion}"/>
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Active">
+                                                        <Text text="{name}"/>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </vhc:MTable>
+                                    </mdcvh:Popover>
+                                </mdc:typeahead>
+                                <mdc:dialog>
+                                    <mdcvh:Dialog title="{i18n>labelRegion}">
+                                        <vhc:MTable keyPath="ID" descriptionPath="name" filterFields="$search">
+                                            <Table items='{path: "/Regions", parameters: {"$orderby": "name"}}' growing="true" growingThreshold="20">
+                                                <columns>
+                                                    <Column>
+                                                        <Text text="{i18n>regionCode}"/>
+                                                    </Column>
+                                                    <Column>
+                                                        <Text text="{i18n>labelRegion}"/>
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Active">
+                                                        <Text text="{code}"/>
+                                                        <Text text="{name}"/>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </vhc:MTable>
+                                    </mdcvh:Dialog>
+                                </mdc:dialog>
+                            </mdc:ValueHelp>
+
+                            <!-- Sync Status ValueHelp -->
+                            <mdc:ValueHelp id="syncstatus-vh" delegate="{name: 'fsm/tours/delegate/TourValueHelpDelegate', payload: {searchKeys: ['name']}}">
+                                <mdc:typeahead>
+                                    <mdcvh:Popover title="{i18n>labelLastSyncStatus}">
+                                        <vhc:MTable keyPath="code" descriptionPath="name">
+                                            <Table items='{path: "/SyncStatusValues"}' width="15rem">
+                                                <columns>
+                                                    <Column>
+                                                        <Text text="{i18n>labelLastSyncStatus}"/>
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Active">
+                                                        <Text text="{name}"/>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </vhc:MTable>
+                                    </mdcvh:Popover>
+                                </mdc:typeahead>
+                                <mdc:dialog>
+                                    <mdcvh:Dialog title="{i18n>labelLastSyncStatus}">
+                                        <vhc:MTable keyPath="code" descriptionPath="name" filterFields="$search">
+                                            <Table items='{path: "/SyncStatusValues"}'>
+                                                <columns>
+                                                    <Column>
+                                                        <Text text="{i18n>labelLastSyncStatus}"/>
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Active">
+                                                        <Text text="{name}"/>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </vhc:MTable>
+                                    </mdcvh:Dialog>
+                                </mdc:dialog>
+                            </mdc:ValueHelp>
+
+                        </mdc:dependents>
+                    </mdc:FilterBar>
+                </f:DynamicPageHeader>
+            </f:header>
+
+            <f:content>
+                <mdc:Table id="tourTable" delegate='{name: "fsm/tours/delegate/TourTableDelegate"}' type="ResponsiveTable" header="{i18n>tourListTitle}" headerVisible="true" showRowCount="true" p13nMode="Sort,Column" threshold="30" filter="filterbar" rowPress=".onRowPress">
+
+                    <mdc:columns>
+                        <mdcTable:Column id="col-name" propertyKey="name" header="{i18n>labelName}">
+                            <Text text="{name}" maxLines="1"/>
+                        </mdcTable:Column>
+                        <mdcTable:Column id="col-person" propertyKey="responsible_person_ID" header="{i18n>labelResponsiblePerson}">
+                            <Text text="{= ${responsible_person/last_name} ? ((${responsible_person/first_name} || '') + ' ' + ${responsible_person/last_name}).trim() : ''}"/>
+                        </mdcTable:Column>
+                        <mdcTable:Column id="col-region" propertyKey="region_ID" header="{i18n>labelRegion}">
+                            <Text text="{region/name}"/>
+                        </mdcTable:Column>
+                        <mdcTable:Column id="col-stops" propertyKey="active_stop_count" header="{i18n>labelStopCount}">
+                            <Text text="{active_stop_count}"/>
+                        </mdcTable:Column>
+                        <mdcTable:Column id="col-syncstatus" propertyKey="last_sync_status" header="{i18n>labelLastSyncStatus}">
+                            <ObjectStatus text="{last_sync_status_text}" state="{path: 'last_sync_status', formatter: 'fmt.syncStatusState'}" icon="{path: 'last_sync_status', formatter: 'fmt.syncStatusIcon'}"/>
+                        </mdcTable:Column>
+                    </mdc:columns>
+                </mdc:Table>
+            </f:content>
+        </f:DynamicPage>
+    </Page>
+</mvc:View>

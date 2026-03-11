@@ -1,0 +1,34 @@
+### Node ###
+node_modules/
+package-lock.json
+
+### CAP Build Output ###
+gen/
+_out/
+
+### Datenbank ###
+*.db
+*.sqlite
+
+### Umgebung ###
+.env
+.env.*
+default-env.json
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### IDE ###
+.idea/
+*.swp
+*.swo
+*~
+
+### MTA Build ###
+*.mtar
+mta_archives/
+
+### Logs ###
+*.log
+npm-debug.log*

@@ -1,0 +1,143 @@
+<mvc:View controllerName="fsm.tours.controller.TourVersionEdit"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form" height="100%">
+
+    <ObjectPageLayout id="versionEditPage" enableLazyLoading="false" upperCaseAnchorBar="false" busy="{version>/busy}">
+
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <expandedHeading>
+                    <m:Title text="{= ${version>/createMode} ? ${i18n>newVersion} : ${version>/ver/person_name} }" wrapping="true"/>
+                </expandedHeading>
+                <snappedHeading>
+                    <m:FlexBox fitContainer="true" alignItems="Center">
+                        <m:Title text="{= ${version>/createMode} ? ${i18n>newVersion} : ${version>/ver/person_name} }" wrapping="true"/>
+                    </m:FlexBox>
+                </snappedHeading>
+                <breadcrumbs>
+                    <m:Breadcrumbs currentLocationText="{= ${version>/createMode} ? ${i18n>newVersion} : ${version>/ver/person_name} }">
+                        <m:Link text="{i18n>bcTours}" press=".onBreadcrumbTours"/>
+                        <m:Link text="{version>/bc_tour_name}" press=".onBreadcrumbTour"/>
+                    </m:Breadcrumbs>
+                </breadcrumbs>
+                <actions>
+                    <m:Button text="{i18n>saveVersion}" icon="sap-icon://save" type="Emphasized" press=".onSave"/>
+                    <m:Button text="{i18n>cancelEdit}" type="Transparent" press=".onCancel"/>
+                </actions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <sections>
+            <!-- ===== Assignment ===== -->
+            <ObjectPageSection titleUppercase="false" id="assignmentSection" title="{i18n>tabAssignment}">
+                <subSections>
+                    <ObjectPageSubSection id="assignmentSubSection" title="{i18n>subAssignment}" titleUppercase="false">
+                        <blocks>
+                            <form:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsL="2" columnsM="1">
+
+                                <m:Label text="{i18n>labelAssignedPerson}"/>
+                                <m:Input id="personInput" value="{version>/ver/person_name}" showValueHelp="true" valueHelpRequest=".onPersonValueHelp" editable="true" placeholder="{i18n>labelAssignedPerson}"/>
+
+                                <m:Label text="{i18n>labelSubstitutePerson}"/>
+                                <m:Input id="substituteInput" value="{version>/ver/substitute_name}" showValueHelp="true" valueHelpRequest=".onSubstituteValueHelp" editable="true" placeholder="{i18n>labelSubstitutePerson}"/>
+
+                                <m:Label text="{i18n>labelRemarks}"/>
+                                <m:TextArea value="{version>/ver/remarks}" rows="3"/>
+
+                                <m:Label text="{i18n>labelRecurrenceInterval}"/>
+                                <m:Select selectedKey="{version>/ver/recurrence_week_interval}">
+                                    <core:Item key="1" text="{i18n>everyWeek}"/>
+                                    <core:Item key="2" text="{i18n>every2Weeks}"/>
+                                    <core:Item key="3" text="{i18n>every3Weeks}"/>
+                                    <core:Item key="4" text="{i18n>every4Weeks}"/>
+                                </m:Select>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                    <ObjectPageSubSection id="validitySubSection" title="{i18n>subValidity}" titleUppercase="false">
+                        <blocks>
+                            <form:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsL="2" columnsM="1">
+
+                                <m:Label text="{i18n>labelValidFrom}"/>
+                                <m:DatePicker value="{version>/ver/valid_from}" displayFormat="dd.MM.yyyy" valueFormat="yyyy-MM-dd"/>
+                                <m:Label text="{i18n>labelValidTo}"/>
+                                <m:DatePicker value="{version>/ver/valid_to}" displayFormat="dd.MM.yyyy" valueFormat="yyyy-MM-dd"/>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <!-- ===== Stops (inline edit) ===== -->
+            <ObjectPageSection titleUppercase="false" id="activitiesSection" title="{i18n>tabActivities}">
+                <subSections>
+                    <ObjectPageSubSection id="activitiesSubSection" titleUppercase="false">
+                        <blocks>
+                            <m:VBox>
+                                <m:OverflowToolbar>
+                                    <m:Title text="{i18n>tabActivities}" level="H5"/>
+                                    <m:ToolbarSpacer/>
+                                    <m:OverflowToolbarButton icon="sap-icon://add" tooltip="{i18n>newActivity}" text="{i18n>newActivity}" press=".onAddActivity"/>
+                                </m:OverflowToolbar>
+                                <m:Table id="activityEditTable" items="{version>/activities}" noDataText="{i18n>noActivities}">
+                                    <m:columns>
+                                        <m:Column>
+                                            <m:Text text="{i18n>labelActivityName}"/>
+                                        </m:Column>
+                                        <m:Column>
+                                            <m:Text text="{i18n>labelBusinessPartner}"/>
+                                        </m:Column>
+                                        <m:Column>
+                                            <m:Text text="{i18n>labelTag}"/>
+                                        </m:Column>
+                                        <m:Column>
+                                            <m:Text text="{i18n>labelEquipment}"/>
+                                        </m:Column>
+                                        <m:Column>
+                                            <m:Text text="{i18n>labelServiceProduct}"/>
+                                        </m:Column>
+                                        <m:Column width="8rem">
+                                            <m:Text text="{i18n>labelWeekday}"/>
+                                        </m:Column>
+                                        <m:Column width="7rem">
+                                            <m:Text text="{i18n>labelStartTime}"/>
+                                        </m:Column>
+                                        <m:Column width="7rem">
+                                            <m:Text text="{i18n>labelEndTime}"/>
+                                        </m:Column>
+                                        <m:Column width="3rem"/>
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem>
+                                            <m:Input value="{version>name}" placeholder="{i18n>labelActivityName}"/>
+                                            <m:Input value="{version>bp_name}" showValueHelp="true" valueHelpRequest=".onBPValueHelp" editable="true" placeholder="{i18n>labelBusinessPartner}"/>
+                                            <m:Input value="{version>tag_names}" showValueHelp="true" valueHelpRequest=".onTagValueHelp" editable="true" placeholder="{i18n>labelTag}"/>
+                                            <m:Input value="{version>equipment_names}" showValueHelp="true" valueHelpRequest=".onEquipmentValueHelp" editable="true" placeholder="{i18n>labelEquipment}"/>
+                                            <m:Input value="{version>service_product_name}" showValueHelp="true" valueHelpRequest=".onServiceProductValueHelp" editable="true" placeholder="{i18n>labelServiceProduct}"/>
+                                            <m:Select selectedKey="{version>day_of_week}">
+                                                <core:Item key="1" text="{i18n>monday}"/>
+                                                <core:Item key="2" text="{i18n>tuesday}"/>
+                                                <core:Item key="3" text="{i18n>wednesday}"/>
+                                                <core:Item key="4" text="{i18n>thursday}"/>
+                                                <core:Item key="5" text="{i18n>friday}"/>
+                                                <core:Item key="6" text="{i18n>saturday}"/>
+                                                <core:Item key="7" text="{i18n>sunday}"/>
+                                            </m:Select>
+                                            <m:TimePicker value="{version>start_time}" displayFormat="HH:mm" valueFormat="HH:mm:ss"/>
+                                            <m:TimePicker value="{version>end_time}" displayFormat="HH:mm" valueFormat="HH:mm:ss"/>
+                                            <m:Button icon="sap-icon://delete" type="Transparent" press=".onDeleteActivity"/>
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+                            </m:VBox>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

@@ -1,0 +1,245 @@
+<mvc:View controllerName="fsm.tours.controller.TourDisplay"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form" height="100%">
+
+    <ObjectPageLayout id="tourDisplayPage" enableLazyLoading="true" showTitleInHeaderContent="true" upperCaseAnchorBar="false" busy="{detail>/busy}">
+
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <expandedHeading>
+                    <m:Title text="{detail>/tour/name}" wrapping="true"/>
+                </expandedHeading>
+                <snappedHeading>
+                    <m:FlexBox fitContainer="true" alignItems="Center">
+                        <m:Title text="{detail>/tour/name}" wrapping="true"/>
+                    </m:FlexBox>
+                </snappedHeading>
+                <expandedContent>
+                </expandedContent>
+                <snappedContent>
+                </snappedContent>
+                <snappedTitleOnMobile>
+                    <m:Title text="{detail>/tour/name}"/>
+                </snappedTitleOnMobile>
+                <breadcrumbs>
+                    <m:Breadcrumbs currentLocationText="{detail>/tour/name}">
+                        <m:Link text="{i18n>bcTours}" press=".onBreadcrumbTours"/>
+                    </m:Breadcrumbs>
+                </breadcrumbs>
+                <actions>
+                    <m:Button text="{i18n>syncButton}" icon="sap-icon://synchronize" type="Emphasized" press=".onSync"/>
+                    <m:Button text="{i18n>copyTour}" icon="sap-icon://copy" type="Default" press=".onCopyTour"/>
+                    <m:Button text="{i18n>editTour}" icon="sap-icon://edit" type="Default" press=".onEdit"/>
+                    <m:Button text="{i18n>deleteTour}" type="Transparent" icon="sap-icon://delete" press=".onDelete"/>
+                </actions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+
+
+        <sections>
+            <!-- ===== Master Data ===== -->
+            <ObjectPageSection titleUppercase="false" id="generalSection" title="{i18n>tabGeneral}">
+                <subSections>
+                    <ObjectPageSubSection id="generalSubSection" titleUppercase="false">
+                        <blocks>
+                            <form:SimpleForm editable="false" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsL="2" columnsM="1">
+
+                                <m:Label text="{i18n>labelName}"/>
+                                <m:Text text="{detail>/tour/name}"/>
+
+                                <m:Label text="{i18n>labelResponsiblePerson}"/>
+                                <m:Text text="{detail>/tour/responsible_person_name}"/>
+
+                                <m:Label text="{i18n>labelRegion}"/>
+                                <m:Text text="{detail>/tour/region_name}"/>
+
+                                <m:Label text="{i18n>labelRemarks}"/>
+                                <m:Text text="{detail>/tour/remarks}"/>
+
+                                <m:Label text="{i18n>labelSyncPeriod}"/>
+                                <m:Text text="{detail>/tour/sync_period_text}"/>
+
+                                <m:Label text="{i18n>labelLastSyncStatus}"/>
+                                <m:ObjectStatus text="{detail>/tour/last_sync_status_text}" state="{detail>/tour/last_sync_state}"/>
+
+                                <m:Label text="{i18n>labelLastSyncAt}"/>
+                                <m:Text text="{detail>/tour/last_sync_at_fmt}"/>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <!-- ===== Versions ===== -->
+            <ObjectPageSection titleUppercase="false" id="versionsSection" title="{i18n>tabVersions}">
+                <subSections>
+                    <ObjectPageSubSection id="versionsSubSection" titleUppercase="false">
+                        <blocks>
+                            <m:VBox>
+                                <m:OverflowToolbar>
+                                    <m:Title text="{i18n>tabVersions}" level="H5"/>
+                                    <m:ToolbarSpacer/>
+                                    <m:Button icon="sap-icon://add" text="{i18n>newVersion}" type="Transparent" press=".onCreateVersion"/>
+                                    <m:CheckBox id="showExpiredVersions" text="{i18n>showExpired}" selected="false" select=".onShowExpiredToggle"/>
+                                </m:OverflowToolbar>
+                                <m:Table id="versionTable" items="{detail>/versions}" growing="true" growingThreshold="20" noDataText="{i18n>noVersionsFound}" mode="SingleSelectMaster" itemPress=".onVersionItemPress">
+                                    <m:columns>
+                                        <m:Column>
+                                            <m:Text text="{i18n>labelAssignedPerson}"/>
+                                        </m:Column>
+                                        <m:Column width="6rem">
+                                            <m:Text text="{i18n>labelRecurrenceShort}"/>
+                                        </m:Column>
+                                        <m:Column width="8rem">
+                                            <m:Text text="{i18n>labelValidFrom}"/>
+                                        </m:Column>
+                                        <m:Column width="8rem">
+                                            <m:Text text="{i18n>labelValidTo}"/>
+                                        </m:Column>
+                                        <m:Column>
+                                            <m:Text text="{i18n>labelRemarks}"/>
+                                        </m:Column>
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem type="Navigation">
+                                            <m:Text text="{detail>person_name}"/>
+                                            <m:Text text="{detail>recurrence_text}"/>
+                                            <m:Text text="{detail>valid_from_fmt}"/>
+                                            <m:Text text="{detail>valid_to_fmt}"/>
+                                            <m:Text text="{detail>remarks}"/>
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+                            </m:VBox>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <!-- ===== Calendar Preview ===== -->
+            <ObjectPageSection titleUppercase="false" id="calendarSection" title="{i18n>tabCalendar}">
+                <subSections>
+                    <ObjectPageSubSection id="calendarSubSection" titleUppercase="false">
+                        <blocks>
+                            <m:SinglePlanningCalendar id="tourCalendar" enableAppointmentsCreate="false" enableAppointmentsDragAndDrop="false" enableAppointmentsResize="false" fullDay="false" startHour="6" endHour="20" firstDayOfWeek="1">
+                                <m:views>
+                                    <m:SinglePlanningCalendarMonthView key="month" title="{i18n>calendarMonth}"/>
+                                    <m:SinglePlanningCalendarWeekView key="week" title="{i18n>calendarWeek}"/>
+                                </m:views>
+                            </m:SinglePlanningCalendar>
+                            <m:PlanningCalendarLegend id="calendarLegend" class="sapUiSmallMarginTop"/>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <!-- ===== Administration ===== -->
+            <ObjectPageSection titleUppercase="false" id="adminSection" title="{i18n>tabAdmin}">
+                <subSections>
+                    <ObjectPageSubSection id="adminSubSection" titleUppercase="false">
+                        <blocks>
+                            <form:SimpleForm editable="false" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsL="2" columnsM="1">
+                                <m:Label text="{i18n>labelCreatedAt}"/>
+                                <m:Text text="{detail>/tour/created_at_fmt}"/>
+                                <m:Label text="{i18n>labelModifiedAt}"/>
+                                <m:Text text="{detail>/tour/modified_at_fmt}"/>
+                                <m:Label text="{i18n>labelModifiedBy}"/>
+                                <m:Text text="{detail>/tour/modified_by_name}"/>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <!-- ===== Change Log ===== -->
+            <ObjectPageSection titleUppercase="false" id="changeLogSection" title="{i18n>tabChangeLog}">
+                <subSections>
+                    <ObjectPageSubSection id="changeLogSubSection" titleUppercase="false">
+                        <blocks>
+                            <m:Table id="changeLogTable" items="{detail>/changes}" noDataText="{i18n>changeLogEmpty}" growing="true" growingThreshold="20">
+                                <m:columns>
+                                    <m:Column width="12rem">
+                                        <m:Text text="{i18n>colChangedAt}"/>
+                                    </m:Column>
+                                    <m:Column width="10rem">
+                                        <m:Text text="{i18n>colChangedBy}"/>
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="{i18n>colObject}"/>
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="{i18n>colAttribute}"/>
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="{i18n>colAction}"/>
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="{i18n>colOldValue}"/>
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="{i18n>colNewValue}"/>
+                                    </m:Column>
+                                </m:columns>
+                                <m:items>
+                                    <m:ColumnListItem>
+                                        <m:Text text="{detail>createdAt_fmt}"/>
+                                        <m:Text text="{detail>createdBy}"/>
+                                        <m:Text text="{detail>objectID}"/>
+                                        <m:Text text="{detail>attribute}"/>
+                                        <m:Text text="{detail>modification}"/>
+                                        <m:Text text="{detail>valueChangedFrom}"/>
+                                        <m:Text text="{detail>valueChangedTo}"/>
+                                    </m:ColumnListItem>
+                                </m:items>
+                            </m:Table>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <!-- ===== Sync Log ===== -->
+            <ObjectPageSection titleUppercase="false" id="syncLogSection" title="{i18n>tabSyncLog}">
+                <subSections>
+                    <ObjectPageSubSection id="syncLogSubSection" titleUppercase="false">
+                        <blocks>
+                            <m:VBox>
+                                <m:OverflowToolbar>
+                                    <m:Title text="{i18n>tabSyncLog}" level="H5"/>
+                                </m:OverflowToolbar>
+                                <m:Table id="syncLogTable2" items="{detail>/syncLogs}" growing="true" growingThreshold="20" noDataText="{i18n>noSyncLogs}">
+                                    <m:columns>
+                                        <m:Column>
+                                            <m:Text text="{i18n>status}"/>
+                                        </m:Column>
+                                        <m:Column>
+                                            <m:Text text="{i18n>sync_message}"/>
+                                        </m:Column>
+                                        <m:Column width="10rem">
+                                            <m:Text text="{i18n>sync_started_at}"/>
+                                        </m:Column>
+                                        <m:Column width="10rem">
+                                            <m:Text text="{i18n>sync_finished_at}"/>
+                                        </m:Column>
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem>
+                                            <m:Text text="{detail>status}"/>
+                                            <m:Text text="{detail>message}"/>
+                                            <m:Text text="{detail>started_at_fmt}"/>
+                                            <m:Text text="{detail>finished_at_fmt}"/>
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+                            </m:VBox>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

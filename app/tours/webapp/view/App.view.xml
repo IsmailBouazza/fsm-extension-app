@@ -1,0 +1,5 @@
+<mvc:View controllerName="fsm.tours.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <App id="appNavContainer"/>
+</mvc:View>

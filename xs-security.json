@@ -1,0 +1,34 @@
+{
+  "xsappname": "btp-fsm-extension",
+  "tenant-mode": "dedicated",
+  "oauth2-configuration": {
+    "token-validity": 3600,
+    "redirect-uris": [
+      "https://*.cfapps.us10-001.hana.ondemand.com/login/callback"
+    ]
+  },
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.admin",
+      "description": "Full administration access"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "admin",
+      "description": "Administrator",
+      "scope-references": [
+        "$XSAPPNAME.admin"
+      ]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "fsm-extension-admin",
+      "description": "FSM Administrator",
+      "role-template-references": [
+        "$XSAPPNAME.admin"
+      ]
+    }
+  ]
+}

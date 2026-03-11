@@ -1,0 +1,34 @@
+{
+  "build": {
+    "target": "gen"
+  },
+  "requires": {
+    "auth": {
+      "kind": "dummy"
+    },
+    "db": {
+      "kind": "postgres",
+      "credentials": {
+        "host": "localhost",
+        "port": 5432,
+        "user": "postgres",
+        "password": "postgres",
+        "database": "fsm"
+      }
+    },
+    "[production]": {
+      "db": {
+        "kind": "postgres"
+      },
+      "auth": {
+        "kind": "xsuaa"
+      }
+    }
+  },
+  "odata": {
+    "version": "v4"
+  },
+  "fiori": {
+    "bypass_draft": true
+  }
+}

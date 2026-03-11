@@ -1,0 +1,11 @@
+{
+  "name": "fsm-extension-approuter",
+  "version": "1.0.0",
+  "description": "Standalone Approuter for FSM Extension",
+  "dependencies": {
+    "@sap/approuter": "^16"
+  },
+  "scripts": {
+    "start": "node node_modules/@sap/approuter/approuter.js"
+  }
+}

@@ -1,0 +1,166 @@
+{
+    "_version": "1.60.0",
+    "sap.app": {
+        "id": "fsm.tours",
+        "type": "application",
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "dataSources": {
+            "mainService": {
+                "uri": "/odata/v4/fsm/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "4.0"
+                }
+            }
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": true,
+        "rootView": {
+            "viewName": "fsm.tours.view.App",
+            "type": "XML",
+            "id": "app",
+            "async": true
+        },
+        "models": {
+            "": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {
+                    "synchronizationMode": "None",
+                    "operationMode": "Server",
+                    "autoExpandSelect": true,
+                    "groupId": "$auto"
+                }
+            },
+            "detail": {
+                "type": "sap.ui.model.json.JSONModel"
+            },
+            "version": {
+                "type": "sap.ui.model.json.JSONModel"
+            },
+            "activity": {
+                "type": "sap.ui.model.json.JSONModel"
+            },
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "fsm.tours.i18n.i18n",
+                    "supportedLocales": [
+                        "",
+                        "en"
+                    ],
+                    "fallbackLocale": ""
+                }
+            }
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "type": "View",
+                "viewType": "XML",
+                "viewPath": "fsm.tours.view",
+                "controlId": "appNavContainer",
+                "controlAggregation": "pages",
+                "async": true
+            },
+            "routes": [
+                {
+                    "name": "TourList",
+                    "pattern": "",
+                    "target": "tourList"
+                },
+                {
+                    "name": "TourCreate",
+                    "pattern": "Tours/new",
+                    "target": "tourEdit"
+                },
+                {
+                    "name": "TourDisplay",
+                    "pattern": "Tours/{tourId}",
+                    "target": "tourDisplay"
+                },
+                {
+                    "name": "TourEdit",
+                    "pattern": "Tours/{tourId}/edit",
+                    "target": "tourEdit"
+                },
+                {
+                    "name": "TourVersionCreate",
+                    "pattern": "Versions/new/:tourId:",
+                    "target": "tourVersionEdit"
+                },
+                {
+                    "name": "TourVersionDisplay",
+                    "pattern": "Versions/{versionId}",
+                    "target": "tourVersionDisplay"
+                },
+                {
+                    "name": "TourVersionEdit",
+                    "pattern": "Versions/{versionId}/edit",
+                    "target": "tourVersionEdit"
+                },
+                {
+                    "name": "ActivityDisplay",
+                    "pattern": "Activities/{activityId}",
+                    "target": "activityDisplay"
+                }
+            ],
+            "targets": {
+                "tourList": {
+                    "viewId": "tourListView",
+                    "viewName": "TourList",
+                    "viewLevel": 1,
+                    "transition": "show"
+                },
+                "tourDisplay": {
+                    "viewId": "tourDisplayView",
+                    "viewName": "TourDisplay",
+                    "viewLevel": 2,
+                    "transition": "slide"
+                },
+                "tourEdit": {
+                    "viewId": "tourEditView",
+                    "viewName": "TourEdit",
+                    "viewLevel": 2,
+                    "transition": "slide"
+                },
+                "tourVersionDisplay": {
+                    "viewId": "tourVersionDisplayView",
+                    "viewName": "TourVersionDisplay",
+                    "viewLevel": 3,
+                    "transition": "slide"
+                },
+                "tourVersionEdit": {
+                    "viewId": "tourVersionEditView",
+                    "viewName": "TourVersionEdit",
+                    "viewLevel": 3,
+                    "transition": "slide"
+                },
+                "activityDisplay": {
+                    "viewId": "activityDisplayView",
+                    "viewName": "ActivityDisplay",
+                    "viewLevel": 4,
+                    "transition": "slide"
+                }
+            }
+        },
+        "dependencies": {
+            "minUI5Version": "1.145.0",
+            "libs": {
+                "sap.f": {},
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.ui.fl": {},
+                "sap.ui.layout": {},
+                "sap.ui.mdc": {},
+                "sap.ui.unified": {},
+                "sap.uxap": {}
+            }
+        }
+    }
+}

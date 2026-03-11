@@ -1,0 +1,98 @@
+_schema-version: "3.1"
+ID: fsm-extension
+version: 1.0.0
+description: Field Service Management Tour Planning
+
+parameters:
+  enable-parallel-deployments: true
+
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+
+modules:
+  # ──────────────────────────────────────────────
+  # CAP Backend (srv)
+  # ──────────────────────────────────────────────
+  - name: fsm-extension-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 256M
+      disk-quota: 512M
+    build-parameters:
+      builder: npm
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: fsm-extension-db
+      - name: fsm-extension-auth
+
+  # ──────────────────────────────────────────────
+  # DB Deployer (PostgreSQL)
+  # ──────────────────────────────────────────────
+  - name: fsm-extension-db-deployer
+    type: nodejs
+    path: gen/pg
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 256M
+      disk-quota: 512M
+      no-route: true
+      no-start: true
+      tasks:
+        - name: deploy-to-postgresql
+          command: npx cds-deploy
+          memory: 256M
+          disk-quota: 512M
+    requires:
+      - name: fsm-extension-db
+
+  # ──────────────────────────────────────────────
+  # App Router (UI)
+  # ──────────────────────────────────────────────
+  - name: fsm-extension-app
+    type: approuter.nodejs
+    path: app
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 256M
+      disk-quota: 256M
+      keep-existing-routes: true
+    build-parameters:
+      requires:
+        - name: fsm-extension-srv
+    requires:
+      - name: fsm-extension-auth
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api
+          url: ~{srv-url}
+          forwardAuthToken: true
+
+resources:
+  # ──────────────────────────────────────────────
+  # PostgreSQL Database
+  # ──────────────────────────────────────────────
+  - name: fsm-extension-db
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: postgresql-db
+      service-plan: trial
+
+  # ──────────────────────────────────────────────
+  # XSUAA (Auth)
+  # ──────────────────────────────────────────────
+  - name: fsm-extension-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
